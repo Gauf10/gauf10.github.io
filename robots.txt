@@ -1,0 +1,28 @@
+# robots.txt — gaufgang.com
+# https://gaufgang.com
+
+User-agent: *
+Allow: /
+
+# Herramientas internas y controles de presentación: no aportan al índice.
+Disallow: /charlas/admin.html
+Disallow: /charlas/generador.html
+Disallow: /trama/admin.html
+Disallow: /charlas/buen-rumbo/faro.html
+Disallow: /charlas/converge/faro.html
+Disallow: /charlas/exp-humanas/faro.html
+Disallow: /charlas/glaux/faro.html
+Disallow: /charlas/llave/faro.html
+
+# Código y configuración
+Disallow: /faro-worker/
+Disallow: /supabase/
+Disallow: /charlas/worker/
+
+# Señales de contenido (Content Signals Policy)
+#   search   = indexar y devolver resultados
+#   ai-input = usar el contenido como contexto para responder
+#   ai-train = entrenar modelos con el contenido
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://gaufgang.com/sitemap.xml
