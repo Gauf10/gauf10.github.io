@@ -5,8 +5,5 @@ compatibility_date = "2024-01-01"
 [vars]
 GITHUB_REPO = "Gauf10/gauf10.github.io"
 CHARLA_PATH = "charlas/exp-humanas"
-
-# FARO_PASSWORD y GITHUB_TOKEN son SECRETS, no variables.
-# Se cargan con:  wrangler secret put FARO_PASSWORD
-# No ponerlos acá: un valor vacío en [vars] sobrescribe el secret
-# y rompe el login o el guardado.
+FARO_PASSWORD = ""
+GITHUB_TOKEN = ""

@@ -22,6 +22,55 @@
 const TOKEN_EXPIRY_MS = 24 * 60 * 60 * 1000;
 const tokens = new Map();
 
+/* ── Límite de intentos de login ──────────────────────────────
+   5 fallos por IP en 10 minutos → bloqueo de 10 minutos.
+   Un login correcto limpia el contador de esa IP.
+   Las entradas vencidas se purgan al superar 500 IPs.
+   El estado vive en memoria del isolate: es "best effort".
+   ────────────────────────────────────────────────────────────── */
+const LOGIN_WINDOW_MS = 10 * 60 * 1000;
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_MAP_MAX = 500;
+const loginFails = new Map();
+
+function clientIp(request) {
+  var ip = request.headers.get('CF-Connecting-IP');
+  if (ip) return ip;
+  var xff = request.headers.get('X-Forwarded-For');
+  if (xff) return xff.split(',')[0].trim();
+  return 'unknown';
+}
+
+function bloqueoRestante(ip) {
+  var e = loginFails.get(ip);
+  if (!e || !e.blockedUntil) return 0;
+  var rest = e.blockedUntil - Date.now();
+  if (rest <= 0) { loginFails.delete(ip); return 0; }
+  return Math.ceil(rest / 1000);
+}
+
+function limpiarVencidos() {
+  var now = Date.now();
+  loginFails.forEach(function (e, ip) {
+    var vencido = e.blockedUntil
+      ? e.blockedUntil <= now
+      : (now - e.first) > LOGIN_WINDOW_MS;
+    if (vencido) loginFails.delete(ip);
+  });
+}
+
+function registrarFallo(ip) {
+  var now = Date.now();
+  var e = loginFails.get(ip);
+  if (!e || (now - e.first) > LOGIN_WINDOW_MS) {
+    e = { count: 0, first: now, blockedUntil: 0 };
+  }
+  e.count += 1;
+  if (e.count >= LOGIN_MAX_FAILS) e.blockedUntil = now + LOGIN_WINDOW_MS;
+  loginFails.set(ip, e);
+  if (loginFails.size > LOGIN_MAP_MAX) limpiarVencidos();
+}
+
 function uuid() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
     var r = Math.random() * 16 | 0;
@@ -47,6 +96,21 @@ function json(data, status, origin) {
 
 function error(msg, status, origin) {
   return json({ error: msg }, status || 400, origin);
+}
+
+function tooMany(retryAfter, origin) {
+  return new Response(JSON.stringify({
+    error: 'too_many_attempts',
+    message: 'Demasiados intentos. Probá de nuevo en ' + retryAfter + ' segundos.',
+    retryAfter: retryAfter,
+  }), {
+    status: 429,
+    headers: {
+      'Content-Type': 'application/json',
+      'Retry-After': String(retryAfter),
+      ...corsHeaders(origin),
+    },
+  });
 }
 
 function getOrigin(request) {
@@ -162,13 +226,21 @@ export default {
 
     /* ── POST /api/login ── */
     if (url.pathname === '/api/login' && request.method === 'POST') {
+      var ip = clientIp(request);
+
+      /* Si la IP está bloqueada, no se evalúa la contraseña. */
+      var espera = bloqueoRestante(ip);
+      if (espera > 0) return tooMany(espera, origin);
+
       var body = await request.json();
       if (!body.charla || !body.password) {
         return error('charla and password required', 400, origin);
       }
       if (body.password !== env.FARO_PASSWORD) {
+        registrarFallo(ip);
         return error('invalid credentials', 401, origin);
       }
+      loginFails.delete(ip);
       var token = await makeToken({
         charla: body.charla,
         folder: body.folder || null,

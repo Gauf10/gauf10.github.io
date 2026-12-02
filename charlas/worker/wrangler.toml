@@ -1,0 +1,12 @@
+name = "faro-api"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# FARO_PASSWORD y GITHUB_TOKEN son SECRETS (secret_text).
+# Se cargan con:  npx wrangler secret put FARO_PASSWORD
+# No declararlos acá: un valor vacío sobrescribe el secret.
+
+[vars]
+GITHUB_REPO = "Gauf10/gauf10.github.io"
+CHARLA_PATH = "charlas/exp-humanas"
+SITE_BASE_URL = "https://gaufgang.com"
