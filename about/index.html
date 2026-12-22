@@ -18,7 +18,7 @@
 <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -94,39 +94,37 @@
   .exp{border-top:1px solid var(--border)}
   .car-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap}
   .car-nav{display:flex;gap:8px}
-  .car-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--ink);font-size:18px;cursor:pointer}
-  .car-nav button:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .carrusel{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,560px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+  .car-nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:19px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+  .car-nav button:hover:not(:disabled){background:var(--accent);color:#1a1a1a}
+  .car-nav button:disabled{opacity:.2;cursor:default}
+  /* El carrusel ocupa todo el ancho de la pantalla, para que se vea que sigue */
+  .carrusel{display:grid;grid-auto-flow:column;grid-auto-columns:min(82vw,560px);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    --borde:calc((100vw - 100%)/2);margin-inline:calc(var(--borde)*-1);padding-inline:var(--borde);scroll-padding-inline:max(var(--pad),calc((100vw - 1180px)/2 + var(--pad)))}
+  .carrusel::-webkit-scrollbar{display:none}
+  .carrusel.arrastre{scroll-snap-type:none;cursor:grabbing;user-select:none}
+  .carrusel.arrastre *{pointer-events:none}
+  @media (hover:hover) and (pointer:fine){.carrusel{cursor:grab}}
+  .exp{overflow-x:clip}
+  .progreso{height:3px;background:var(--border);border-radius:3px;margin-top:1.5rem;overflow:hidden}
+  .progreso i{display:block;height:100%;width:20%;background:var(--accent);border-radius:3px}
   .caso{scroll-snap-align:start;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .caso-media{aspect-ratio:16/9;background:#111 center/cover no-repeat;position:relative;display:block;cursor:pointer;border:0;width:100%}
   .caso-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1a1a1a;font:600 13px var(--body);padding:8px 14px;border-radius:100px}
   .caso-body{padding:1.25rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
   .caso-cli{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
-  .caso-body h3{font-family:var(--serif);font-size:21px;line-height:1.15}
+  .caso-body h3{font-weight:700;font-size:22px;line-height:1.2}
   .caso-body p{font-size:15px;line-height:1.55;color:var(--muted)}
+  .caso-yt{align-self:flex-start;margin-top:.6rem;display:inline-flex;font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:100px;padding:9px 18px;transition:background .2s,border-color .2s,color .2s}
+  .caso-yt:hover{background:var(--accent);border-color:var(--accent);color:#1a1a1a}
   .caso-rol{font-size:13px;margin-top:.25rem}
   .caso-rol b{font-weight:600}
   .agencia{font-size:13.5px;color:var(--muted);margin-top:1.25rem}
   .agencia a{color:var(--accent-ink)}
 
-  .mentorias{margin-top:clamp(3.5rem,7vw,5.5rem)}
-  .mentorias h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin-bottom:.75rem}
-  .tgrid{columns:3 280px;column-gap:20px;margin-top:2rem}
-  .tcard{break-inside:avoid;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:20px}
-  .tcard p{font-size:15.5px;line-height:1.6;margin-bottom:1rem}
-  .tcard b{display:block;font-size:14px;font-weight:600}
-  .tcard span{font-size:13px;color:var(--muted)}
-
   /* 05 En escena */
   .escena{background:var(--accent);color:#1a1a1a;--accent-ink:#1a1a1a;--muted:rgba(26,26,26,.65);--border:rgba(26,26,26,.15)}
   .escena .label{color:rgba(26,26,26,.55)}
-  .charlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-top:2.25rem}
-  .charla{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem;border-radius:14px;background:rgba(245,242,236,.55);text-decoration:none;transition:background .2s,transform .2s}
-  .charla:hover{background:#f5f2ec;transform:translateY(-2px)}
-  .charla h3{font-family:var(--serif);font-size:20px;line-height:1.15}
-  .charla p{font-size:14.5px;line-height:1.5;color:rgba(26,26,26,.7)}
-  .charla span{margin-top:auto;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
   .escena .btn-line{display:inline-block;margin-top:2rem;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #1a1a1a;padding-bottom:3px}
 
   /* 06 Impro */
@@ -169,7 +167,12 @@
 <meta property="og:title" content="Sobre mí — Gabriel Aufgang">
 <meta property="og:description" content="Director creativo, mentor y speaker. Más de veinte años creando experiencias y equipos en Latinoamérica. Improvisación, comunicación y diseño.">
 <meta property="og:url" content="https://gaufgang.com/about/">
+<meta property="og:image" content="https://gaufgang.com/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Aufgang — Te acompaño a liderar con más claridad y humanidad">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gaufgang.com/images/og-default.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -291,22 +294,17 @@
 
 <!-- 04 · EXPERIENCIA -->
 <section class="exp"><div class="wrap">
-  <div class="label"><b>04</b> De la práctica a la mentoría</div>
+  <div class="label"><b>04</b> La práctica</div>
   <div class="car-head">
     <div>
       <h2 style="margin-bottom:.6rem">Creando en 5SEIS</h2>
       <p class="muted" style="max-width:52ch">Algunas experiencias de la agencia que fundé. Trabajo de equipo: donde participé directamente, lo indico.</p>
     </div>
-    <div class="car-nav"><button type="button" aria-label="Anterior" onclick="mover(-1)">←</button><button type="button" aria-label="Siguiente" onclick="mover(1)">→</button></div>
+    <div class="car-nav"><button type="button" id="car-prev" aria-label="Anterior" disabled onclick="mover(-1)">←</button><button type="button" id="car-next" aria-label="Siguiente" onclick="mover(1)">→</button></div>
   </div>
-  <div class="carrusel" id="carrusel"></div>
+  <div class="carrusel" id="carrusel" tabindex="0" role="region" aria-label="Casos de 5SEIS"></div>
+  <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
   <p class="agencia">Más proyectos en <a href="https://5seis.com/portfolio.html" target="_blank" rel="noopener">5seis.com</a></p>
-
-  <div class="mentorias">
-    <h3>Personas que acompañé</h3>
-    <p class="muted" id="ment-intro">Lo que dicen algunas de las personas con las que trabajé en mentorías y proyectos.</p>
-    <div class="tgrid" id="testimonios"></div>
-  </div>
 </div></section>
 
 <!-- 05 · EN ESCENA -->
@@ -314,7 +312,6 @@
   <div class="label"><b>05</b> En escena</div>
   <h2>Charlas, talleres y experiencias participativas.</h2>
   <p class="lead">Más de veinte encuentros como speaker, mentor y facilitador en espacios de aprendizaje, emprendimiento, creatividad y liderazgo.</p>
-  <div class="charlas" id="charlas"></div>
   <a class="btn-line" href="../charlas/">Ver todas las charlas →</a>
 </div></section>
 
@@ -361,7 +358,6 @@
   <a href="https://www.linkedin.com/in/gaufgang/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
 
-<script src="../testimonios.js"></script>
 <script>
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -377,13 +373,14 @@ function playVideo(btn){
 function casoHTML(c){
   var id = ytId(c.video), img = c.imagen || (id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '');
   var media = id
-    ? '<button type="button" class="caso-media" data-yt="' + id + '" onclick="playVideo(this)" style="background-image:url(\'' + esc(img) + '\')" aria-label="Ver video de ' + esc(c.proyecto) + '"><span class="play">▶ Ver caso</span></button>'
+    ? '<button type="button" class="caso-media" data-yt="' + id + '" onclick="playVideo(this)" style="background-image:url(\'' + esc(img) + '\')" aria-label="Ver video de ' + esc(c.proyecto) + '"><span class="play">▶ Reproducir</span></button>'
     : '<div class="caso-media" style="background-image:url(\'' + esc(img) + '\');cursor:default"></div>';
   return '<article class="caso">' + media + '<div class="caso-body">'
     + '<div class="caso-cli">' + esc(c.cliente) + '</div><h3>' + esc(c.proyecto) + '</h3>'
     + (c.desafio ? '<p>' + esc(c.desafio) + '</p>' : '')
     + (c.solucion ? '<p>' + esc(c.solucion) + '</p>' : '')
     + (c.rol ? '<div class="caso-rol">Mi rol: <b>' + esc(c.rol) + '</b></div>' : '')
+    + (id ? '<a class="caso-yt" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener" aria-label="Ver ' + esc(c.proyecto) + ' en YouTube">Ver en YouTube ↗</a>' : '')
     + '</div></article>';
 }
 function mover(d){ var c = document.getElementById('carrusel'); c.scrollBy({ left: d * (c.firstElementChild ? c.firstElementChild.offsetWidth + 20 : 400), behavior: 'smooth' }); }
@@ -391,27 +388,41 @@ fetch('casos.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(f
   var fijos = list.filter(function(c){ return c.fijo; });
   var resto = list.filter(function(c){ return !c.fijo; }).sort(function(){ return Math.random() - .5; });
   document.getElementById('carrusel').innerHTML = fijos.concat(resto).slice(0, 5).map(casoHTML).join('');
+  estado();
 }).catch(function(){});
 
-/* ── 04 · Testimonios: los mismos del home (testimonios.js) ── */
+/* Barra de avance, flechas y arrastre con el mouse */
+var car = document.getElementById('carrusel');
+function estado(){
+  var max = car.scrollWidth - car.clientWidth, x = car.scrollLeft, w = Math.min(100, car.clientWidth / car.scrollWidth * 100);
+  var b = document.getElementById('progreso');
+  b.style.width = w + '%';
+  b.style.marginLeft = (max > 0 ? x / max * (100 - w) : 0) + '%';
+  document.getElementById('car-prev').disabled = x < 4;
+  document.getElementById('car-next').disabled = x > max - 4;
+}
+car.addEventListener('scroll', estado, { passive: true });
+window.addEventListener('resize', estado);
 (function(){
-  var t = (window.GAUF_TESTIMONIOS && window.GAUF_TESTIMONIOS.es) || [];
-  var vistos = {};
-  t = t.filter(function(x){ var k = (x.name || '').toLowerCase(); if (!k || vistos[k]) return false; vistos[k] = 1; return true; });
-  if (t.length) document.getElementById('ment-intro').textContent = t.length + ' personas que acompañé en mentorías y proyectos, con sus palabras.';
-  document.getElementById('testimonios').innerHTML = t.map(function(x){
-    return '<div class="tcard"><p>“' + esc(x.quote) + '”</p><b>' + esc(x.name) + '</b><span>' + esc([x.role, x.brand].filter(Boolean).join(' · ')) + '</span></div>';
-  }).join('');
+  var x0 = null, s0 = 0, movio = false;
+  car.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = car.scrollLeft; movio = false; } });
+  window.addEventListener('pointermove', function(e){
+    if (x0 === null) return;
+    if (Math.abs(e.clientX - x0) > 5) { movio = true; car.classList.add('arrastre'); }
+    if (movio) car.scrollLeft = s0 - (e.clientX - x0);
+  });
+  window.addEventListener('pointerup', function(){
+    if (x0 === null) return;
+    x0 = null;
+    if (!movio) return;
+    /* termina en la tarjeta más cercana, sin salto */
+    var paso = car.firstElementChild.offsetWidth + 20;
+    car.scrollTo({ left: Math.round(car.scrollLeft / paso) * paso, behavior: 'smooth' });
+    setTimeout(function(){ car.classList.remove('arrastre'); movio = false; }, 400);
+  });
+  car.addEventListener('click', function(e){ if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  car.addEventListener('dragstart', function(e){ e.preventDefault(); });
 })();
-
-/* ── 05 · En escena: charlas publicadas en charlas/charlas.json ── */
-fetch('../charlas/charlas.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(list){
-  var pub = (list || []).filter(function(c){ return c.editorialStatus === 'public'; });
-  document.getElementById('charlas').innerHTML = pub.map(function(c){
-    return '<a class="charla" href="../charlas/#/' + esc(c.slug) + '"><h3>' + esc(c.title) + '</h3>'
-      + (c.idea ? '<p>' + esc(c.idea) + '</p>' : '') + '<span>Ver charla →</span></a>';
-  }).join('');
-}).catch(function(){});
 </script>
 </body>
 </html>

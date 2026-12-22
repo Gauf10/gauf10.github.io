@@ -8,7 +8,7 @@
 
 :root {
   --bg: #f5f2ec; --ink: #1a1a1a; --muted: #6b6b6b;
-  --accent: #27D3CC; --accent2: #7b61ff;
+  --accent: #27D3CC; --accent2: #27D3CC;
   --border: rgba(26,26,26,0.12);
   --serif: 'Archivo Black', sans-serif; --body: 'Archivo', sans-serif;
   --nav-h: 54px;
@@ -209,7 +209,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(
   text-decoration: none;
   transition: background 0.2s, transform 0.2s;
 }
-.btn-dark:hover { background: var(--accent2); color: #fff !important; }
+.btn-dark:hover { background: var(--accent2); color: #1a1a1a !important; }
+#gracias .btn-dark:hover { background: #f5f2ec; }
 
 /* ── FOOTER (igual a la home) ── */
 footer {

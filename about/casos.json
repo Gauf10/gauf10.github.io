@@ -9,11 +9,11 @@
     "rol": "Director creativo",
     "fijo": true
   },
-  { "cliente": "TikTok", "proyecto": "Agency Heroes · Plataforma", "imagen": "https://5seis.com/img/tiktok-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Disney+", "proyecto": "Daredevil Born Again · VR", "imagen": "https://5seis.com/img/daredevil-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Toyota", "proyecto": "Posventa Chile · Ruta a Le Mans", "imagen": "https://5seis.com/img/toyota-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Vulcanita", "proyecto": "Fugglers · FOOH", "imagen": "https://5seis.com/img/fugglers-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Universal Pictures", "proyecto": "Black Phone 2 · Cabina", "imagen": "https://5seis.com/img/blackphone-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Disney", "proyecto": "Lilo & Stitch · Retail", "imagen": "https://5seis.com/img/lilo-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" },
-  { "cliente": "Warner Bros.", "proyecto": "Minecraft Movie · IMAX", "imagen": "https://5seis.com/img/minecraft-0.jpg", "video": "", "desafio": "", "solucion": "", "rol": "" }
+  { "cliente": "TikTok", "proyecto": "Agency Heroes · Plataforma", "imagen": "https://5seis.com/img/tiktok-0.jpg", "video": "https://www.youtube.com/watch?v=-EdC9F0hGBc", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Disney+", "proyecto": "Daredevil Born Again · VR", "imagen": "https://5seis.com/img/daredevil-0.jpg", "video": "https://www.youtube.com/watch?v=lyLTmY9i8zM", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Toyota", "proyecto": "Posventa Chile · Ruta a Le Mans", "imagen": "https://5seis.com/img/toyota-0.jpg", "video": "https://www.youtube.com/watch?v=36dIg4tHjSc", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Vulcanita", "proyecto": "Fugglers · FOOH", "imagen": "https://5seis.com/img/fugglers-0.jpg", "video": "https://www.youtube.com/watch?v=qxgV_iKkiE8", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Universal Pictures", "proyecto": "Black Phone 2 · Cabina", "imagen": "https://5seis.com/img/blackphone-0.jpg", "video": "https://www.youtube.com/watch?v=31nWBapy4qA", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Disney", "proyecto": "Lilo & Stitch · Retail", "imagen": "https://5seis.com/img/lilo-0.jpg", "video": "https://www.youtube.com/watch?v=V-vQJXZ_t6w", "desafio": "", "solucion": "", "rol": "" },
+  { "cliente": "Warner Bros.", "proyecto": "Minecraft Movie · IMAX", "imagen": "https://5seis.com/img/minecraft-0.jpg", "video": "https://www.youtube.com/watch?v=bcvsPWzmuE4", "desafio": "", "solucion": "", "rol": "" }
 ]

@@ -22,7 +22,7 @@
 <script src="/theme.js"></script>
 <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 <link rel="shortcut icon" href="images/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -47,13 +47,15 @@
   .nav-logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-logo-wrap img { height: 28px; display: block; }
   .nav-tagline { font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; line-height: 1.2; opacity: 0.8; border-left: 1.5px solid rgba(26,26,26,0.25); padding-left: 12px; }
-  @media (max-width: 1100px) { .nav-tagline { display: none; } }
+  @media (max-width: 1340px) { .nav-tagline { display: none; } }
   .nav-links { display: flex; gap: 1.75rem; align-items: center; }
   .nav-links a { font-size: 13px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.03em; opacity: 0.7; transition: opacity 0.2s; white-space: nowrap; }
   .nav-links a:hover { opacity: 1; }
   .nav-cta { background: var(--ink) !important; color: #f5f2ec !important; padding: 7px 18px; border-radius: 100px; opacity: 1 !important; }
 
   /* LANG SWITCH — integrado en nav-links, misma tipografía que los links */
+  /* Selector de idioma oculto: el sitio va solo en español. Para reactivarlo, sacar estas dos reglas y ver IDIOMA_FIJO en i18n.js */
+  nav .lang-switch, .lang-switch-mobile .lang-btn, .lang-switch-mobile .lang-sep { display: none; }
   .lang-switch { display: flex; align-items: center; gap: 4px; }
   .lang-sep { font-size: 11px; color: rgba(26,26,26,0.3); pointer-events: none; font-weight: 400; line-height: 1; }
   .lang-btn { background: none; border: none; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; color: var(--ink); opacity: 0.7; cursor: none; padding: 0; transition: opacity 0.2s; font-family: var(--body); white-space: nowrap; line-height: 1; }
@@ -71,7 +73,7 @@
   .nav-mobile a { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; opacity: 0.75; padding: 0.4rem 0; border-bottom: 1px solid rgba(26,26,26,0.08); }
   .nav-mobile a:last-of-type { border-bottom: none; opacity: 1; }
   .nav-mobile .nav-cta { background: var(--ink) !important; color: #f5f2ec !important; padding: 10px 20px; border-radius: 100px; text-align: center; border: none !important; margin-top: 0.25rem; }
-  @media (max-width: 600px) { .nav-links { display: none; } .nav-burger { display: flex; } }
+  @media (max-width: 1100px) { .nav-links { display: none; } .nav-burger { display: flex; } }
 
   /* LANG SWITCH — mobile (dentro del menú hamburger) */
   .lang-switch-mobile { display: flex; align-items: center; gap: 5px; padding: 0.5rem 0 0.1rem; margin-top: 0.1rem; }
@@ -385,16 +387,21 @@
   }
 
 
-  /* RECURSOS: guía + Trama invisible */
-  #recursos { background: var(--bg); border-top: 1px solid var(--border); }
-  .recursos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .recurso { display: flex; flex-direction: column; gap: 0.9rem; padding: 2.25rem; border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink); transition: border-color 0.2s, transform 0.2s; }
-  .recurso:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .recurso-tag { align-self: flex-start; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; background: var(--accent); color: #1a1a1a; padding: 5px 13px; border-radius: 100px; }
-  .recurso-title { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.01em; }
-  .recurso-body { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 42ch; }
-  .recurso-cta { margin-top: auto; padding-top: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
-  @media (max-width: 768px) { .recursos-grid { grid-template-columns: 1fr; } .recurso { padding: 1.75rem; } }
+  /* PARA SEGUIR EXPLORANDO: los cuatro recursos, en conjunto */
+  #personales { background: var(--bg); border-top: 1px solid var(--border); }
+  #personales { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .ideas-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 2.25rem; }
+  .ideas-title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 48px); line-height: 1.1; text-wrap: balance; }
+  .ideas-sub { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 48ch; }
+  .ideas-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--accent); }
+  .idea { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.4rem 1.5rem 0.25rem; border-left: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+  .idea:first-child { border-left: 0; padding-left: 0; }
+  .idea-t { font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; transition: color 0.2s; }
+  .idea-t::after { content: ' →'; color: var(--accent-ink); }
+  .idea-d { font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .idea:hover .idea-t { color: var(--accent-ink); }
+  @media (max-width: 1000px) { .ideas-grid { grid-template-columns: 1fr 1fr; } .idea { padding-bottom: 1.4rem; } .idea:nth-child(odd) { border-left: 0; padding-left: 0; } .idea:nth-child(n+3) { border-top: 1px solid var(--border); } }
+  @media (max-width: 600px) { #personales { padding-top: 3.5rem; padding-bottom: 3rem; } .ideas-top { grid-template-columns: 1fr; margin-bottom: 1.5rem; } .ideas-grid { grid-template-columns: 1fr; } .idea { border-left: 0; padding: 1rem 0; gap: 0.25rem; } .idea + .idea { border-top: 1px solid var(--border); } }
 
   /* HERO CIRCLE */
   .hero-circle {
@@ -482,7 +489,12 @@
 <meta property="og:title" content="Gabriel Aufgang — Mentor, speaker y director creativo">
 <meta property="og:description" content="Acompaño a personas y equipos a liderar con más claridad y humanidad. Mentorías, charlas y experiencias sobre liderazgo humano, comunicación e improvisación.">
 <meta property="og:url" content="https://gaufgang.com/">
+<meta property="og:image" content="https://gaufgang.com/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Aufgang — Te acompaño a liderar con más claridad y humanidad">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gaufgang.com/images/og-default.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -555,8 +567,7 @@
   <div class="nav-links">
     <a href="#dolores" data-i18n="nav.dolores">¿Te suena?</a>
     <a href="/about/" data-i18n="nav.quien">Sobre mí</a>
-    <a href="#servicios" data-i18n="nav.servicios">Servicios</a>
-    <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+    <a href="#servicios" data-i18n="nav.servicios">Mentoría y charlas</a>
     <a href="#testimonios" data-i18n="nav.testimonios">Opiniones</a>
     <a href="#valores" data-i18n="nav.valores">Valores</a>
     <!-- Selector de idioma — integrado al menú -->
@@ -577,8 +588,7 @@
 <div class="nav-mobile" id="nav-mobile">
   <a href="#dolores" data-i18n="nav.dolores" onclick="closeMobile()">¿Te suena?</a>
   <a href="/about/" data-i18n="nav.quien" onclick="closeMobile()">Sobre mí</a>
-  <a href="#servicios" data-i18n="nav.servicios" onclick="closeMobile()">Servicios</a>
-  <a href="#proyectos" data-i18n="nav.proyectos" onclick="closeMobile()">Proyectos</a>
+  <a href="#servicios" data-i18n="nav.servicios" onclick="closeMobile()">Mentoría y charlas</a>
   <a href="#testimonios" data-i18n="nav.testimonios" onclick="closeMobile()">Opiniones</a>
   <a href="#valores" data-i18n="nav.valores" onclick="closeMobile()">Valores</a>
   <a href="#contacto" class="nav-cta" data-i18n="nav.cta" onclick="closeMobile()">Hablemos</a>
@@ -587,7 +597,7 @@
     <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ESP</button>
     <span class="lang-sep">/</span>
     <button class="lang-btn" data-lang="en" onclick="setLang('en')">ENG</button>
-    <span data-theme-slot style="display:inline-flex;margin-left:12px"></span>
+    <span data-theme-slot style="display:inline-flex;"></span>
   </div>
 </div>
 
@@ -610,7 +620,7 @@
       </div>
       <div class="hero-btn-group reveal">
         <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3_013vUPPjxyMIcnISoE_AgfQD7vct2cEyuw-O9NaiZTHRDcXznUsITZT9YtZAJ5MAcvhwh9m_" class="btn-primary" target="_blank" data-i18n="hero.cta">Agenda conmigo →</a>
-        <span class="hero-btn-note" data-i18n="hero.note">Primera conversación sin costo</span>
+        <span class="hero-btn-note" data-i18n="hero.note">Primera charla de 15 minutos, sin costo</span>
       </div>
     </div>
   </div>
@@ -669,7 +679,7 @@
 
 <!-- SERVICIOS -->
 <section id="servicios">
-  <div class="section-label reveal" data-i18n="servicios.label">Servicios</div>
+  <div class="section-label reveal" data-i18n="servicios.label">Mentoría y charlas</div>
   <div class="servicios-grid">
     <div class="servicio-card reveal">
       <div class="servicio-num">01</div>
@@ -709,8 +719,8 @@
 
 <!-- PROYECTOS -->
 <section id="proyectos">
-  <div class="section-label reveal" data-i18n="proyectos.label">Proyectos</div>
-  <h2 class="proyectos-title reveal" data-i18n="proyectos.title">Algunos proyectos que acompaño</h2>
+  <div class="section-label reveal" data-i18n="proyectos.label">Experiencia</div>
+  <h2 class="proyectos-title reveal" data-i18n="proyectos.title">Personas y equipos que acompaño</h2>
   <div class="proyectos-grid reveal">
     <div class="proyecto-pill">Easy Lunch<div class="proyecto-tooltip" data-i18n="proyectos.easy-lunch.tooltip">Mentoría · Animación de venta</div></div>
     <div class="proyecto-pill">Maldo UY<div class="proyecto-tooltip" data-i18n="proyectos.maldo.tooltip">Mentoría · UX research · Rebranding</div></div>
@@ -836,7 +846,7 @@
     <div class="proceso-item">
       <div class="proceso-num">01</div>
       <p class="proceso-title" data-i18n="proceso.1.title">Agendamos</p>
-      <p class="proceso-body" data-i18n="proceso.1.body">Charlamos sin costo para entender tu momento y objetivos.</p>
+      <p class="proceso-body" data-i18n="proceso.1.body">Tenemos una charla de 15 minutos para conocer tu momento y ver si realmente puedo aportarte valor.</p>
     </div>
     <div class="proceso-item">
       <div class="proceso-num">02</div>
@@ -857,7 +867,7 @@
   <div class="reveal">
     <details class="faq-item">
       <summary data-i18n="faq.q1">¿Cómo es la primera reunión?</summary>
-      <p data-i18n="faq.a1">Es una charla breve, sin costo, para conocernos y definimos todo antes de avanzar.</p>
+      <p data-i18n="faq.a1">Es una charla de 15 minutos, sin costo, para conocernos y ver juntos si puedo ayudarte.</p>
     </details>
     <details class="faq-item">
       <summary data-i18n="faq.q2">¿Las mentorías son individuales o grupales?</summary>
@@ -874,22 +884,17 @@
   </div>
 </section>
 
-<!-- RECURSOS: guía + newsletter -->
-<section id="recursos">
-  <div class="section-label reveal" data-i18n="recursos.label">Para llevarte</div>
-  <div class="recursos-grid">
-    <a class="recurso reveal" href="guia/">
-      <span class="recurso-tag" data-i18n="recursos.guia.tag">Guía gratuita</span>
-      <span class="recurso-title" data-i18n="recursos.guia.title">Crear posibilidades</span>
-      <span class="recurso-body" data-i18n="recursos.guia.body">Ideas y ejercicios para conectar con otros y abrir nuevos caminos.</span>
-      <span class="recurso-cta" data-i18n="recursos.guia.cta">Descargar la guía →</span>
-    </a>
-    <a class="recurso reveal" href="trama/">
-      <span class="recurso-tag" data-i18n="recursos.trama.tag">Newsletter</span>
-      <span class="recurso-title">Trama invisible</span>
-      <span class="recurso-body" data-i18n="recursos.trama.body">Ideas y experiencias que conectan mundos y abren posibilidades. Cada dos semanas.</span>
-      <span class="recurso-cta" data-i18n="recursos.trama.cta">Suscribirme →</span>
-    </a>
+<!-- PARA SEGUIR EXPLORANDO -->
+<section id="personales">
+  <div class="ideas-top reveal">
+    <h2 class="ideas-title">Para seguir explorando</h2>
+    <p class="ideas-sub">Ideas y herramientas que fui encontrando en la vida, los vínculos y el trabajo. Están abiertas para que las uses.</p>
+  </div>
+  <div class="ideas-grid">
+    <a class="idea reveal" href="/huellas/"><span class="idea-t">Huellas</span><span class="idea-d">Frases que permanecieron conmigo después de leer.</span></a>
+    <a class="idea reveal" href="/preguntas/"><span class="idea-t">Preguntas</span><span class="idea-d">Una pregunta y cinco minutos para escribir sobre lo que te pasa.</span></a>
+    <a class="idea reveal" href="trama/"><span class="idea-t">Trama invisible</span><span class="idea-d">Ideas y experiencias que conectan mundos y abren posibilidades.</span></a>
+    <a class="idea reveal" href="guia/"><span class="idea-t">Crear posibilidades</span><span class="idea-d">Ideas y ejercicios para conectar con otros y abrir nuevos caminos.</span></a>
   </div>
 </section>
 
@@ -899,7 +904,7 @@
     <div class="misc-el misc-star"></div>
     <div class="misc-el misc-star2"></div>
   <h2 class="contacto-title reveal" data-i18n="contacto.title">¿Te acompaño?</h2>
-  <p class="contacto-sub reveal" data-i18n="contacto.sub">Charlemos unos minutos sin compromiso.</p>
+  <p class="contacto-sub reveal" data-i18n="contacto.sub">Charlemos 15 minutos, sin compromiso.</p>
   <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3_013vUPPjxyMIcnISoE_AgfQD7vct2cEyuw-O9NaiZTHRDcXznUsITZT9YtZAJ5MAcvhwh9m_" class="btn-dark reveal" target="_blank" data-i18n="contacto.cta">Agendá una llamada ↗</a>
   <!-- Fallback de contacto directo por email — reemplazá el mail por el real -->
   <p class="contacto-fallback reveal" data-i18n-html="contacto.fallback">¿Preferís escribirme? <a href="mailto:hablemos@gaufgang.com">hablemos@gaufgang.com</a></p>

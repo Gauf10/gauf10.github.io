@@ -25,8 +25,8 @@ const TRANSLATIONS = {
     'nav.tagline':      'mentor y speaker con liderazgo humano',
     'nav.dolores':      '¿Te suena?',
     'nav.quien':        'Sobre mí',
-    'nav.servicios':    'Servicios',
-    'nav.proyectos':    'Proyectos',
+    'nav.servicios':    'Mentoría y charlas',
+    'nav.proyectos':    'Proyectos personales',
     'nav.testimonios':  'Opiniones',
     'nav.valores':      'Valores',
     'nav.cta':          'Hablemos',
@@ -37,7 +37,7 @@ const TRANSLATIONS = {
     'hero.sub1':  'Mentorías y charlas para equipos que buscan<br><strong>decidir mejor, construir</strong> y avanzar con propósito.',
     'hero.sub2':  'Trabajo con equipos, empresas y<br>programas de formación en LATAM.',
     'hero.cta':   'Agenda conmigo →',
-    'hero.note':  'Primera conversación sin costo',
+    'hero.note':  'Primera charla de 15 minutos, sin costo',
 
     // ✏️ MARQUEE DE SERVICIOS (barra superior animada)
     'marquee.mentoria':       'Mentoría 1:1',
@@ -65,7 +65,16 @@ const TRANSLATIONS = {
     'quien.tagline': 'Aporto una mirada estratégica, <a href="https://gaufgang.com/preguntas">preguntas</a> valiosas y foco a largo plazo.',
 
     // ✏️ SECCIÓN SERVICIOS / SERVICES SECTION
-    'servicios.label':       'Servicios',
+    'personales.label': "Proyectos personales",
+    'personales.title': "Lo que hago por curiosidad y comparto",
+    'personales.huellas.tag': "Lecturas",
+    'personales.huellas.body': "Las frases que permanecieron conmigo después de leer.",
+    'personales.huellas.cta': "Recorrer las frases →",
+    'personales.preguntas.tag': "Ejercicio diario",
+    'personales.preguntas.title': "Preguntas",
+    'personales.preguntas.body': "Una pregunta y cinco minutos para escribir sobre lo que te pasa.",
+    'personales.preguntas.cta': "Responder la de hoy →",
+    'servicios.label':       'Mentoría y charlas',
     'servicios.card1.title': 'Mentoría para líderes y personas en momentos de decisión',
     'servicios.card1.body':  'Espacio para ordenar ideas, tomar decisiones con más claridad y mejorar cómo lideras, trabajas y acompañas a otros.',
     'servicios.card1.sub':   '· Plan anual · Encuentros periódicos<br>· Plan trimestral · 2 encuentros por mes<br>· Plan estratégico · Coaching esporádico',
@@ -92,8 +101,8 @@ const TRANSLATIONS = {
     'sintonia.06': 'Trabajamos con honestidad, curiosidad y apertura.',
 
     // ✏️ SECCIÓN PROYECTOS / PROJECTS SECTION
-    'proyectos.label': 'Proyectos',
-    'proyectos.title': 'Algunos proyectos que acompaño',
+    'proyectos.label': 'Experiencia',
+    'proyectos.title': 'Personas y equipos que acompaño',
     'proyectos.easy-lunch.tooltip':     'Mentoría · Animación de venta',
     'proyectos.maldo.tooltip':          'Mentoría · UX research · Rebranding',
     'proyectos.chispa.tooltip':         'Mentoría · Reestructuración · Charlas',
@@ -133,7 +142,7 @@ const TRANSLATIONS = {
     // ✏️ SECCIÓN CÓMO TRABAJAMOS / PROCESS SECTION
     'proceso.label':   'Cómo trabajamos',
     'proceso.1.title': 'Nos conocemos',
-    'proceso.1.body':  'Tenemos una primera conversación para entender tu momento, tus desafíos y descubrir si realmente puedo aportarte valor.',
+    'proceso.1.body':  'Tenemos una charla de 15 minutos para conocer tu momento y ver si realmente puedo aportarte valor.',
     'proceso.2.title': 'Definimos el foco',
     'proceso.2.body':  'Diseñamos juntos un proceso acorde a tu contexto, tus objetivos y el momento que estás atravesando.',
     'proceso.3.title': 'Empezamos el recorrido',
@@ -142,7 +151,7 @@ const TRANSLATIONS = {
     // ✏️ SECCIÓN FAQ
     'faq.label': 'Preguntas frecuentes',
     'faq.q1': '¿Cómo es la primera reunión?',
-    'faq.a1': 'Es una conversación sin costo para conocernos, entender tu contexto y evaluar juntos si este espacio puede ser valioso para vos.',
+    'faq.a1': 'Es una charla de 15 minutos, sin costo, para conocernos y ver juntos si este espacio puede ser valioso para vos.',
     'faq.q2': '¿Las mentorías son individuales o grupales?',
     'faq.a2': 'Trabajo tanto con personas como con equipos. El formato depende de los objetivos y del tipo de desafío.',
     'faq.q3': '¿Cuánto dura el acompañamiento?',
@@ -162,7 +171,7 @@ const TRANSLATIONS = {
 
     // ✏️ SECCIÓN CONTACTO / CONTACT SECTION
     'contacto.title':    '¿Te acompaño?',
-    'contacto.sub':      'Charlemos unos minutos sin compromiso.',
+    'contacto.sub':      'Charlemos 15 minutos, sin compromiso.',
     'contacto.cta':      'Agendá una llamada ↗',
     'contacto.fallback': '¿Preferís escribirme? <a href="mailto:hablemos@gaufgang.com">hablemos@gaufgang.com</a>',
 
@@ -195,8 +204,8 @@ const TRANSLATIONS = {
     'nav.tagline':      'mentor & speaker for thoughtful leadership',
     'nav.dolores':      'Sounds familiar?',
     'nav.quien':        'About me',
-    'nav.servicios':    'Services',
-    'nav.proyectos':    'Projects',
+    'nav.servicios':    'Mentoring & talks',
+    'nav.proyectos':    'Personal projects',
     'nav.testimonios':  'Testimonials',
     'nav.valores':      'Values',
     'nav.cta':          "Let's talk",
@@ -207,7 +216,7 @@ const TRANSLATIONS = {
     'hero.sub1': 'Mentoring and talks for people and teams looking to<br><strong>make better decisions, build meaningful projects</strong> and move forward with purpose.',
     'hero.sub2': 'I work with companies, founders, universities and<br>innovation programs across Latin America.',
     'hero.cta':   'Book a conversation →',
-    'hero.note': 'First conversation at no cost',
+    'hero.note': 'First 15-minute chat at no cost',
 
     // ✏️ MARQUEE DE SERVICIOS (barra superior animada)
     'marquee.mentoria':       '1:1 Mentoring',
@@ -235,7 +244,16 @@ const TRANSLATIONS = {
     'quien.tagline': 'I bring strategic perspective, meaningful questions and a long-term view.',
 
     // ✏️ SECCIÓN SERVICIOS / SERVICES SECTION
-    'servicios.label':       'Services',
+    'personales.label': "Personal projects",
+    'personales.title': "Things I make out of curiosity and share",
+    'personales.huellas.tag': "Reading (Spanish)",
+    'personales.huellas.body': "The lines that stayed with me after reading.",
+    'personales.huellas.cta': "Browse the lines →",
+    'personales.preguntas.tag': "Daily exercise (Spanish)",
+    'personales.preguntas.title': "Questions",
+    'personales.preguntas.body': "One question and five minutes to write about what is going on with you.",
+    'personales.preguntas.cta': "Answer today's →",
+    'servicios.label':       'Mentoring & talks',
     'servicios.card1.title': 'Mentoring for leaders and people navigating important decisions',
     'servicios.card1.body': 'A space to organize ideas, gain perspective and make thoughtful decisions about your work, leadership and future.',
     'servicios.card1.sub': 'Annual partnership · Ongoing mentoring<br>Quarterly program · Two sessions per month<br>Strategic sessions · On-demand mentoring',
@@ -263,8 +281,8 @@ const TRANSLATIONS = {
     'sintonia.06': 'We work with honesty, curiosity and openness.',
 
     // ✏️ SECCIÓN PROYECTOS / PROJECTS SECTION
-    'proyectos.label': 'Projects',
-    'proyectos.title': 'Some of the projects I support',
+    'proyectos.label': 'Experience',
+    'proyectos.title': 'People and teams I support',
     'proyectos.easy-lunch.tooltip':     'Mentoring · Sales pitch',
     'proyectos.maldo.tooltip':          'Mentoring · UX research · Rebranding',
     'proyectos.chispa.tooltip':         'Mentoring · Restructuring · Talks',
@@ -304,7 +322,7 @@ const TRANSLATIONS = {
     // ✏️ SECCIÓN HOW WE WORK / PROCESS SECTION
     'proceso.label':   'How we work',
     'proceso.1.title': "Let's meet",
-    'proceso.1.body': 'We start with a conversation to understand your context, goals and whether this is the right fit.',
+    'proceso.1.body': 'We start with a 15-minute chat to understand your moment and see whether this is the right fit.',
     'proceso.2.title': 'Define the focus',
     'proceso.2.body': 'Together we shape the process around your needs and priorities.',
     'proceso.3.title': "Let's begin",
@@ -313,7 +331,7 @@ const TRANSLATIONS = {
     // ✏️ SECCIÓN FAQ
     'faq.label': 'Frequently asked questions',
     'faq.q1': 'What is the first meeting like?',
-    'faq.a1': 'It is a free introductory conversation where we get to know each other and decide together how to move forward.',
+    'faq.a1': 'It is a free 15-minute chat to get to know each other and see whether I can help.',
     'faq.q2': 'Are the mentoring sessions individual or for teams?',
     'faq.a2': 'Both. I work with individuals, leadership teams and organizations.',
     'faq.q3': 'How long does the mentoring process last?',
@@ -333,7 +351,7 @@ const TRANSLATIONS = {
 
     // ✏️ SECCIÓN CONTACTO / CONTACT SECTION
     'contacto.title': 'Shall we talk?',
-    'contacto.sub': "Let's have a conversation. No pressure.",
+    'contacto.sub': "Let's chat for 15 minutes. No pressure.",
     'contacto.cta':      'Book a conversation ↗',
     'contacto.fallback': 'Prefer to write first? <a href="mailto:hablemos@gaufgang.com">hablemos@gaufgang.com</a>',
 
@@ -365,6 +383,11 @@ const TRANSLATIONS = {
 
 /** Detecta el idioma a usar: URL param → navegador → fallback ES */
 function detectLang() {
+  // 0. Idioma fijo: el sitio se muestra siempre en español (diciembre 2026).
+  //    Para volver a ofrecer inglés, dejar IDIOMA_FIJO = '' y mostrar el selector en index.html
+  const IDIOMA_FIJO = 'es';
+  if (IDIOMA_FIJO) return IDIOMA_FIJO;
+
   // 1. Parámetro en URL: ?lang=en  o  ?lang=es
   const urlParam = new URLSearchParams(window.location.search).get('lang');
   if (urlParam === 'en' || urlParam === 'es') return urlParam;
