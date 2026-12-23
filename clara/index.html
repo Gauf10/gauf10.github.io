@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversación clara — Gabriel Aufgang</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NF0X4QWTN6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NF0X4QWTN6');
+</script>
+<script src="/theme.js"></script>
+<link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Propuesta para enviar 1 a 1: no aparece en buscadores, ni en el menú, ni en el sitemap -->
+<meta name="robots" content="noindex">
+<meta name="description" content="75 minutos para pensar tu emprendimiento con un aliado, y un reporte escrito para avanzar.">
+<link rel="canonical" href="https://gaufgang.com/clara/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gabriel Aufgang">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Conversación clara — Gabriel Aufgang">
+<meta property="og:description" content="75 minutos para pensar tu emprendimiento con un aliado, y un reporte escrito para avanzar.">
+<meta property="og:url" content="https://gaufgang.com/clara/">
+<meta property="og:image" content="https://gaufgang.com/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gaufgang.com/images/og-default.png">
+<style>
+  /* Misma base que /trama y /guia */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#f5f2ec; --ink:#1a1a1a; --muted:#6b6b6b; --accent:#27D3CC; --accent-ink:#14a29c;
+    --border:rgba(26,26,26,.14); --card:#fff;
+    --nav-h:54px; --serif:'Archivo Black',sans-serif; --body:'Archivo',sans-serif;
+    --pad:clamp(1.25rem,4vw,4rem);
+  }
+  :root[data-theme="dark"]{
+    --bg:#1a1a1a; --ink:#f5f2ec; --muted:#a8a49c; --accent-ink:#27D3CC;
+    --border:rgba(245,242,236,.14); --card:#222;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--body);font-size:17px;line-height:1.7;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;height:auto;display:block}
+  p{text-wrap:pretty}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+    padding:0 var(--pad);background:var(--accent);border-bottom:1px solid rgba(26,26,26,.1);color:#1a1a1a}
+  .brand img{height:26px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .nav-back{font-size:13px;font-weight:500;letter-spacing:.03em;text-decoration:none;opacity:.7}
+  .nav-back:hover{opacity:1}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:clamp(2.5rem,7vw,5.5rem) var(--pad) clamp(3.5rem,8vw,6.5rem);
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);column-gap:clamp(2.5rem,7vw,6rem);align-items:start}
+  .intro{grid-column:1;container-type:inline-size}
+  .resto{grid-column:1}
+  .oferta{grid-column:2;grid-row:1 / span 2;position:sticky;top:calc(var(--nav-h) + 2rem)}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1a1a1a;font-size:11px;font-weight:500;letter-spacing:.09em;
+    text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:1.5rem}
+  .pill::before{content:'';width:6px;height:6px;background:#1a1a1a;border-radius:50%}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,12.4cqw,76px);line-height:1;letter-spacing:-.02em;margin-bottom:1.25rem}
+  h1 span{color:var(--accent)}
+  .bajada{font-size:clamp(18px,1.8vw,22px);line-height:1.45;max-width:32ch;margin-bottom:2rem}
+  .carta p{max-width:56ch;margin-bottom:1em;color:var(--muted)}
+  .carta strong{color:var(--ink);font-weight:500}
+
+  /* Tarjeta: precio y acción */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(1.5rem,3vw,2rem)}
+  .precio{font:400 40px/1 var(--serif);letter-spacing:-.02em}
+  .precio s{display:block;font:500 20px/1 var(--body);letter-spacing:0;color:var(--muted);margin-bottom:.45rem}
+  .promo{font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:.9rem;line-height:1.4}
+  .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .precio-nota{font-size:14px;color:var(--muted);margin-top:.5rem}
+  .card ul{list-style:none;margin:1.4rem 0 1.5rem;border-top:1px solid var(--border)}
+  .card li{font-size:15px;line-height:1.45;padding:.7rem 0;border-bottom:1px solid var(--border)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);font:500 15px var(--body);
+    padding:15px 28px;border-radius:100px;text-decoration:none;transition:background .2s,color .2s}
+  .btn:hover{background:var(--accent);color:#1a1a1a}
+  .card .btn{width:100%}
+  .chico{font-size:13px;color:var(--muted);margin-top:1rem;line-height:1.5}
+
+  /* La tarjeta guarda su lugar y aparece cuando la persona muestra interés (ver script) */
+  .espera .oferta{opacity:0;visibility:hidden}
+  .oferta{transition:opacity .9s ease}
+  @media (prefers-reduced-motion:reduce){.oferta{transition:none}}
+
+  /* Recorrido */
+  .resto section{border-top:1px solid var(--border);padding-top:clamp(2.25rem,5vw,3.5rem);margin-top:clamp(2.5rem,6vw,4.5rem)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.01em;margin-bottom:.9rem;text-wrap:balance}
+  .resto section>p{max-width:56ch;color:var(--muted);margin-bottom:1em}
+
+  .hoja{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:4px;padding:clamp(1.5rem,4vw,2.5rem);margin-top:1.75rem}
+  .hoja .hoja-top{font-size:13px;font-weight:500;color:var(--accent-ink);margin:0}
+  .hoja .hoja-top+h3{margin-top:1rem}
+  .hoja h3{font:700 20px/1.25 var(--body);margin:1.75rem 0 .5rem}
+  .hoja p,.hoja li{font-size:16px;line-height:1.6}
+  .hoja p{margin-bottom:.8rem}
+  .hoja ul{padding-left:1.1rem}
+  .hoja li+li{margin-top:.5rem}
+  .hoja li::marker{color:var(--accent-ink)}
+
+  /* Recorrido con flechas: en fila; en celular, hacia abajo */
+  .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.75rem,3.4vw,2.9rem);margin-top:2rem}
+  .pasos li{position:relative;text-align:center}
+  .pasos b{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:3px solid var(--accent);border-radius:50%;padding:.4rem;font:700 clamp(12px,2.65cqw,17px)/1.2 var(--body);text-align:center}
+  .pasos .centro b{background:var(--accent);color:#1a1a1a}
+  .pasos span{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:.8rem;text-wrap:balance}
+  .pasos{container-type:inline-size;--g:clamp(1.75rem,3.4vw,2.9rem)}
+  .flecha{position:absolute;width:clamp(20px,2.3vw,32px);left:calc(100% + clamp(1.75rem,3.4vw,2.9rem)/2);top:calc((100cqw - 3*var(--g))/8);transform:translate(-50%,-50%);color:var(--ink)}
+
+  .cierre{background:var(--accent);color:#1a1a1a}
+  .cierre>div{max-width:1180px;margin:0 auto;padding:clamp(3rem,6vw,4.5rem) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:1.75rem 3rem;flex-wrap:wrap}
+  .cierre h2{font-size:clamp(28px,4vw,48px);margin:0}
+  .cierre .btn{background:#1a1a1a;color:#f5f2ec}
+  .cierre .btn:hover{background:#f5f2ec;color:#1a1a1a}
+
+  footer{background:#1a1a1a;color:rgba(245,242,236,.58);padding:2.5rem var(--pad);display:flex;flex-direction:column;align-items:center;gap:1rem;font-size:12px}
+  [data-theme="dark"] footer{background:#0f0f0f}
+  .footer-logo img{height:28px;filter:brightness(0) invert(1);opacity:.9}
+  .footer-links{display:flex;gap:1.5rem}
+  .footer-links a{color:rgba(245,242,236,.58);text-decoration:none;font-size:13px}
+  .footer-links a:hover{color:var(--accent)}
+
+  @media (max-width:980px){
+    .wrap{grid-template-columns:minmax(0,1fr)}
+    .oferta{grid-column:1;grid-row:auto;position:static;margin-top:1.5rem}
+    .cierre .btn{width:100%}
+  }
+  @media (max-width:480px){
+    .pasos{grid-template-columns:1fr;gap:2.9rem}
+    .pasos li{display:flex;align-items:center;gap:1.1rem;text-align:left}
+    .pasos b{flex:none;width:104px;font-size:14px}
+    .pasos span{margin:0;font-size:17px}
+    .pasos .flecha{width:28px;left:52px;top:calc(100% + 1.45rem);transform:translate(-50%,-50%) rotate(90deg)}
+  }
+</style>
+<script>document.documentElement.classList.add('espera');</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="https://gaufgang.com/" aria-label="Gauf — inicio"><img src="../images/logo_negro.svg" alt="Gauf" width="1202" height="404"></a>
+  <span class="nav-right"><span data-theme-slot style="display:inline-flex"></span><a class="nav-back" href="https://gaufgang.com/">Volver al sitio</a></span>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <p class="pill">Encuentro individual</p>
+      <h1>Conversación clara<span>.</span></h1>
+      <p class="bajada">75 minutos para pensar tu emprendimiento con un aliado, y un reporte escrito para avanzar.</p>
+      <div class="carta">
+        <p>A veces tu emprendimiento da para más y algo lo traba. O hay muchos frentes abiertos. O no sabés si seguir igual, cambiar o soltar.</p>
+        <p>Desde adentro cuesta verlo. En este encuentro me contás, te hago preguntas y <strong>buscamos juntos otra forma de mirar lo que está pasando</strong>.</p>
+        <p>La decisión sigue siendo tuya. Te vas con más claridad para tomarla.</p>
+      </div>
+    </div>
+
+    <aside class="oferta card" aria-label="Precio y contacto">
+      <!-- ✏️ EDITABLE — precio. Desde febrero: dejar solo $200.000, sin el tachado ni la etiqueta -->
+      <p class="promo">Precio promocional de lanzamiento</p>
+      <p class="precio"><s><span class="oculto">Precio habitual: </span>$200.000</s> <span class="oculto">Precio promocional: </span>$175.000</p>
+      <p class="precio-nota">Pesos argentinos, durante enero de 2027</p>
+      <ul>
+        <li>75 minutos por videollamada, vos y yo</li>
+        <li>Reporte escrito, con mi mirada</li>
+        <li>Lo recibís en 3 días hábiles</li>
+      </ul>
+      <a class="btn" data-wa="tarjeta" href="#">Escribime por WhatsApp</a>
+      <p class="chico">Te respondo yo y coordinamos la fecha. Se paga por adelantado.</p>
+    </aside>
+
+    <div class="resto">
+      <section>
+        <h2>Te lo llevás escrito</h2>
+        <p>Después de la charla escribo lo que escuché, lo que me llamó la atención y por dónde seguiría. Algo así:</p>
+        <div class="hoja">
+          <p class="hoja-top">Mentoría real</p>
+          <h3>La situación</h3>
+          <p>Tienen una plataforma que conecta a quienes ofrecen servicios con quienes los necesitan. Ya sumaron prestadores, reciben visitas todos los días y la comunidad de WhatsApp se mueve mucho.</p>
+          <p>Lo que se traba viene después del primer contacto. La gente sigue la conversación por afuera, arregla el trabajo ahí y casi nadie vuelve a dejar una reseña. La reputación es lo más valioso que ofrecen, y hoy casi no se ve.</p>
+          <h3>Mi mirada</h3>
+          <p>Escuchar a los usuarios les va a mostrar dónde se frenan y qué les cuesta. El rumbo lo marcan ustedes: qué quieren construir, para quién y qué dejan para más adelante. No esperen que las entrevistas definan el producto.</p>
+          <p>También encontré algo muy propio que hoy no están contando. En su plataforma nadie paga para aparecer primero: el lugar se gana con buenos trabajos. Lo diría al principio de la página, con palabras simples.</p>
+          <h3>Una decisión para explorar</h3>
+          <p>¿Más seguridad o más facilidad para entrar? La queja que más se repite es que la sesión se vence y hay que validar el usuario otra vez.</p>
+          <p>Como todavía no pasa dinero por la plataforma, podrían pedir lo mínimo ahora y sumar controles cuando lleguen los pagos. La pregunta para ustedes es cuánta incomodidad vale la pena pedirle hoy a quien recién llega.</p>
+          <h3>Próximos pasos</h3>
+          <ul>
+            <li>Simplificar el registro: un dato por pantalla, empezando por el nombre, y después llamar a la persona por su nombre.</li>
+            <li>Mandar un recordatorio breve después de cada servicio para pedir la reseña, y premiarla con un descuento o un sorteo.</li>
+            <li>Separar los pendientes en dos listas: lo imprescindible y lo que puede esperar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>De tu mensaje al reporte</h2>
+        <ol class="pasos">
+          <li><b>Me escribís</b><span>Hoy</span><svg class="flecha" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></li>
+          <li><b>Respondés unas preguntas</b><span>Previo</span><svg class="flecha" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></li>
+          <li class="centro"><b>Video llamada</b><span>75 min</span><svg class="flecha" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></li>
+          <li><b>Recibís el reporte</b><span>En 3 días hábiles</span></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="cierre">
+    <div>
+      <h2>Contame qué te trae</h2>
+      <a class="btn" data-wa="cierre" href="#">Escribime por WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo"><img src="../images/logo_negro.svg" alt="Gauf" width="1202" height="404"></div>
+  <div>Gabriel Aufgang · Conversación clara</div>
+  <div class="footer-links">
+    <a href="https://gaufgang.com/about/">Sobre mí</a>
+    <a href="https://www.linkedin.com/in/gaufgang/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/gaufgang/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<script>
+/* ✏️ EDITABLE — número con código de país, solo dígitos. Ejemplo argentino: 54911XXXXXXXX */
+var WHATSAPP = '5491158462287';
+var MENSAJE  = '¡Hola Gabo! Vi lo de Conversación clara y me dieron ganas de charlar.';
+
+/* ✏️ EDITABLE — cuándo aparece la tarjeta de precio: al bajar BAJA píxeles o a los SEGUNDOS de estar en la página */
+var BAJA = 120, SEGUNDOS = 12;
+(function () {
+  var raiz = document.documentElement, tarjeta = document.querySelector('.oferta');
+  function mostrar() {
+    raiz.classList.remove('espera');
+    removeEventListener('scroll', mirar); clearTimeout(reloj);
+  }
+  function mirar() {
+    /* en celular la tarjeta está más abajo: espera a que entre en pantalla para que se vea el fade */
+    if (scrollY >= BAJA && tarjeta.getBoundingClientRect().top < innerHeight * .85) mostrar();
+  }
+  var reloj = setTimeout(mostrar, SEGUNDOS * 1000);
+  addEventListener('scroll', mirar, { passive: true });
+  mirar();
+})();
+
+document.querySelectorAll('[data-wa]').forEach(function (a) {
+  /* Si se vacía el número, el botón abre un mail */
+  a.href = WHATSAPP
+    ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAJE)
+    : 'mailto:hablemos@gaufgang.com?subject=' + encodeURIComponent('Conversación clara') + '&body=' + encodeURIComponent(MENSAJE);
+  if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.addEventListener('click', function () { gtag('event', 'cta_click', { label: 'clara_whatsapp_' + a.dataset.wa }); });
+});
+</script>
+</body>
+</html>
