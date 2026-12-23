@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soda Daniel: tu libreta, en el celular</title>
+<!-- Propuesta para enviar 1 a 1: no aparece en buscadores, ni en el menú, ni en el sitemap -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Una idea para tu reparto. Probala y contame qué te parece.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Dani, tu libreta en el celular">
+<meta property="og:description" content="Una idea para tu reparto. Probala y contame qué te parece.">
+<meta property="og:url" content="https://gaufgang.com/propuestas/sodaniel/">
+<meta property="og:image" content="https://gaufgang.com/propuestas/sodaniel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2BB5F4">
+<link rel="icon" type="image/svg+xml" href="gota.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light;
+  --celeste:#2BB5F4; --azul:#0A2654; --verde:#1F7F35; --rojo:#B9271F;
+  --fondo:#fff; --agua:#E6F5FD; --linea:#C3DDEC; --suave:#48607F;
+  --titulo:'Fredoka',system-ui,sans-serif; --texto:'Figtree',system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,3rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--texto);color:var(--azul);background:var(--fondo);-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3,.nombre{font-family:var(--titulo);font-weight:600;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.caja{max-width:1040px;margin:0 auto;padding-inline:var(--pad)}
+[hidden]{display:none!important}
+
+/* Portada */
+.portada{background:var(--celeste)}
+.portada .caja{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2.5rem clamp(2rem,7vw,6rem);align-items:center;padding-block:clamp(1.5rem,5vw,4rem)}
+.marca{display:flex;align-items:center;gap:.6rem;font:600 1.35rem/1 var(--titulo);margin-bottom:clamp(1.5rem,5vw,3.5rem)}
+.marca img{width:44px;height:auto}
+h1{font-size:clamp(2.6rem,7.5vw,4.7rem);margin-bottom:1.1rem}
+.portada .bajada{font-size:clamp(1.12rem,2vw,1.3rem);line-height:1.45;max-width:31ch}
+.portada .nota{margin-top:1.2rem;font-size:1rem;max-width:36ch}
+
+/* Teléfono de prueba */
+.tel{background:var(--azul);border-radius:38px;padding:11px;width:100%;max-width:340px;margin-inline:auto}
+.pant{background:#fff;border-radius:28px;min-height:572px;padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column}
+.tel-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
+.nombre{font-size:1.85rem;margin-top:.8rem}
+.dir{color:var(--suave);font-size:1rem;line-height:1.4;margin-top:.25rem}
+.saldo{font-weight:700;margin-top:.6rem}
+.saldo.debe{color:var(--rojo)} .saldo.ok{color:var(--verde)}
+.pedido{list-style:none;margin:.8rem 0;border-block:1px solid var(--linea);padding:.55rem 0}
+.pedido li{display:flex;justify-content:space-between;line-height:1.75}
+.pedido .total{font-weight:700}
+.pedido span:last-child{font-variant-numeric:tabular-nums}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:auto}
+.acc button{min-height:50px;border-radius:14px;border:2px solid var(--linea);background:#fff;font-weight:700;line-height:1.2;padding:.4rem}
+.acc .ancho{grid-column:1/-1;min-height:58px;font-size:1.12rem}
+.acc .fuerte{background:var(--verde);border-color:var(--verde);color:#fff}
+.acc .sig{background:var(--azul);border-color:var(--azul);color:#fff}
+.aviso{min-height:2.7em;font-size:.95rem;line-height:1.35;color:var(--suave);margin-bottom:.5rem;display:flex;align-items:flex-end}
+.fin{text-align:center;margin:auto 0}
+.fin img{width:104px;margin-bottom:.8rem}
+.fin h3{font-size:1.7rem}
+.fin dl{margin:1.1rem 0;border-top:1px solid var(--linea);text-align:left}
+.fin dl div{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--linea)}
+.fin dd{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Qué resuelve */
+.resuelve{padding-block:clamp(3rem,8vw,5.5rem)}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-bottom:1.6rem}
+.lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,4.5rem)}
+.lista li{border-top:2px solid var(--celeste);padding:1rem 0 1.6rem}
+.lista h3{font-size:1.32rem;margin-bottom:.35rem}
+.lista p{color:var(--suave);max-width:42ch}
+
+/* Opinión */
+.opina{background:var(--agua);padding-block:clamp(3rem,8vw,5.5rem)}
+.opina .caja{max-width:760px}
+.opina h2{margin-bottom:.7rem}
+fieldset{border:0;margin-top:2.1rem}
+legend,.leg{display:block;font-weight:700;font-size:1.15rem;line-height:1.3;margin-bottom:.75rem}
+legend small{font-weight:400;font-size:1rem;color:var(--suave)}
+.ops{display:flex;flex-wrap:wrap;gap:.6rem}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:50px;padding:.5rem 1.1rem;background:#fff;border:2px solid var(--linea);border-radius:14px;font-weight:500;line-height:1.25}
+.ops input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--azul);outline-offset:3px}
+textarea{width:100%;min-height:130px;padding:.9rem 1rem;border:2px solid var(--linea);border-radius:14px;background:#fff;resize:vertical;line-height:1.5}
+textarea::placeholder{color:var(--suave);opacity:1}
+.enviar{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:1.6rem;border-radius:16px;background:var(--verde);color:#fff;font:600 1.3rem/1.2 var(--titulo);text-decoration:none;text-align:center;padding:.6rem 1rem}
+.enviar:hover{background:#186529}
+.chico{font-size:1rem;color:var(--suave);margin-top:.9rem}
+footer{padding:1.8rem 0;font-size:1rem;color:var(--suave)}
+
+@media (max-width:800px){
+  .portada .caja{grid-template-columns:minmax(0,1fr)}
+  .marca{margin-bottom:1.6rem}
+}
+@media (max-width:620px){
+  .lista{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="portada">
+    <div class="caja">
+      <div>
+        <p class="marca"><img src="gota.svg" alt="" width="120" height="150">Soda Daniel</p>
+        <h1>Dani, tu libreta en el celular</h1>
+        <p class="bajada">Pensé una app para tu reparto: a quién le toca, qué lleva y cuánto te debe.</p>
+        <p class="nota">Todavía no está hecha. Probá este ejemplo, con clientes y precios inventados, y contame qué te parece.</p>
+      </div>
+      <div class="tel" role="group" aria-label="Ejemplo de la app para probar">
+        <div class="pant" id="pant"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="resuelve caja">
+    <h2>Lo que haría por vos</h2>
+    <ul class="lista">
+      <li><h3>El recorrido, en tu orden</h3><p>Armás cada día por barrios y movés a los clientes con el dedo.</p></li>
+      <li><h3>Las cuentas, solas</h3><p>Si te pagan una parte o te quedan debiendo, el saldo se actualiza y queda en el historial.</p></li>
+      <li><h3>WhatsApp y Maps a un toque</h3><p>Abrís el chat o la dirección desde cada cliente, sin buscarlo.</p></li>
+      <li><h3>Los envases, contados</h3><p>Cuántos tiene cada cliente y cuántos llevás en el camión.</p></li>
+      <li><h3>Tus números, claros</h3><p>Cuánto vendiste, cuánto cobraste y cuánto te falta cobrar.</p></li>
+      <li><h3>También sin señal</h3><p>Seguís anotando y se guarda una copia cuando vuelve la conexión.</p></li>
+    </ul>
+  </section>
+
+  <section class="opina">
+    <form class="caja" id="form">
+      <h2>Ahora te toca a vos</h2>
+      <p>Vos conocés el reparto. Respondé lo que quieras y decime con confianza si algo no va.</p>
+
+      <fieldset data-q="¿La usarías?"><legend>¿La usarías en el reparto?</legend>
+        <div class="ops" data-tipo="radio" data-ops="Sí, la usaría|Tendría que probarla|Prefiero la libreta"></div></fieldset>
+      <fieldset data-q="Lo que más me complica hoy"><legend>¿Qué te complica más hoy? <small>Podés marcar varias</small></legend>
+        <div class="ops" data-tipo="checkbox" data-ops="Saber quién me debe|Acordarme los pedidos|Ordenar el recorrido|Contar los envases|Saber cuánto gané|Nada, me arreglo bien"></div></fieldset>
+      <fieldset data-q="Horarios"><legend>¿Cómo organizás los horarios?</legend>
+        <div class="ops" data-tipo="radio" data-ops="Mañana y tarde|Por franjas de horas|Solo sigo un orden"></div></fieldset>
+      <fieldset data-q="Precios"><legend>¿Todos pagan el mismo precio?</legend>
+        <div class="ops" data-tipo="radio" data-ops="Sí, todos igual|Algunos tienen otro precio"></div></fieldset>
+      <fieldset data-q="Envases"><legend>¿Llevás la cuenta de los envases de cada cliente?</legend>
+        <div class="ops" data-tipo="radio" data-ops="Sí, los anoto|Más o menos, de memoria|No los cuento"></div></fieldset>
+      <fieldset data-q="Celular"><legend>¿Qué celular usás?</legend>
+        <div class="ops" data-tipo="radio" data-ops="Android|iPhone|No estoy seguro"></div></fieldset>
+      <fieldset>
+        <label class="leg" for="libre">¿Qué le cambiarías, sacarías o sumarías?</label>
+        <textarea id="libre" maxlength="1500" placeholder="Lo que se te ocurra"></textarea>
+      </fieldset>
+
+      <a class="enviar" id="enviar" href="https://wa.me/5491158462287" target="_blank" rel="noopener">Mandarle a Gabo por WhatsApp</a>
+      <p class="chico">Se abre WhatsApp con tus respuestas escritas. Las podés revisar antes de enviarlas. Y si preferís, mandame un audio.</p>
+    </form>
+  </section>
+</main>
+<footer><div class="caja">Una idea de Gabo para Dani</div></footer>
+
+<script>
+/* ---------- Ejemplo de la app (todo inventado) ---------- */
+var CLIENTES = [
+  {n:'Marta', d:'Los Aromos 240. Tocar timbre dos veces', debe:0, p:[['2 aguas 20 L',10000],['6 sodas',9000]]},
+  {n:'Kiosco de Julio', d:'San Martín 1105. Entrar por el costado', debe:8000, p:[['4 aguas 10 L',12000]]},
+  {n:'Norma', d:'Belgrano 78. Dejar en portería', debe:0, p:[['1 agua 20 L',5000],['4 sodas',6000]]}
+];
+var pant = document.getElementById('pant'), i, paso, saldos, cobrado, aviso;
+function $(n){ return '$' + n.toLocaleString('es-AR'); }
+function total(c){ return c.p.reduce(function(s,x){ return s + x[1]; }, 0); }
+function reiniciar(){ i = 0; paso = 'pedido'; cobrado = 0; saldos = CLIENTES.map(function(c){ return c.debe; }); aviso = 'Tocá “Entregar” para empezar.'; }
+function boton(a, t, cl){ return '<button type="button" data-a="' + a + '" class="' + (cl || '') + '">' + t + '</button>'; }
+
+function pintar(){
+  if (i >= CLIENTES.length) {
+    var falta = saldos.reduce(function(s,x){ return s + x; }, 0);
+    pant.innerHTML = '<div class="fin"><img src="gota.svg" alt="" width="120" height="150"><h3 tabindex="-1">Recorrido terminado</h3>' +
+      '<dl><div><dt>Entregas</dt><dd>' + CLIENTES.length + '</dd></div><div><dt>Cobrado</dt><dd>' + $(cobrado) +
+      '</dd></div><div><dt>Por cobrar</dt><dd>' + $(falta) + '</dd></div></dl></div>' +
+      '<div class="acc">' + boton('otra', 'Probar de nuevo', 'ancho') + '</div>';
+    return;
+  }
+  var c = CLIENTES[i], s = saldos[i], acc;
+  var saldo = s > 0 ? '<p class="saldo debe">Debe ' + $(s) + '</p>' : '<p class="saldo ok">Al día</p>';
+  if (paso === 'pago') {
+    acc = boton('efectivo', 'Efectivo', 'ancho fuerte') + boton('transferencia', 'Transferencia', 'ancho fuerte') + boton('volver', 'Volver', 'ancho');
+  } else {
+    acc = boton('wa', 'WhatsApp') + boton('maps', 'Maps');
+    if (paso === 'pedido') acc += boton('entregar', 'Entregar', 'ancho fuerte');
+    if (paso === 'entregado') acc += boton('pagar', 'Registrar pago', 'ancho fuerte');
+    if (paso !== 'pedido') acc += boton('sig', i < CLIENTES.length - 1 ? 'Siguiente cliente' : 'Terminar recorrido', 'ancho sig');
+  }
+  pant.innerHTML = '<p class="tel-top"><span>Recorrido de hoy</span><span>' + (i + 1) + ' de ' + CLIENTES.length + '</span></p>' +
+    '<h3 class="nombre" tabindex="-1">' + c.n + '</h3><p class="dir">' + c.d + '</p>' + saldo +
+    '<ul class="pedido">' + c.p.map(function(x){ return '<li><span>' + x[0] + '</span><span>' + $(x[1]) + '</span></li>'; }).join('') +
+    '<li class="total"><span>Total</span><span>' + $(total(c)) + '</span></li></ul>' +
+    '<p class="aviso" role="status">' + aviso + '</p><div class="acc">' + acc + '</div>';
+}
+pant.addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var a = b.dataset.a, c = CLIENTES[i];
+  if (a === 'wa') aviso = 'Acá se abriría el chat de ' + c.n + '.';
+  if (a === 'maps') aviso = 'Acá se abriría Maps con la dirección.';
+  if (a === 'entregar') { saldos[i] += total(c); paso = 'entregado'; aviso = 'Entrega anotada. Si no te paga ahora, queda como deuda.'; }
+  if (a === 'pagar') { paso = 'pago'; aviso = 'Paga ' + $(saldos[i]) + '. ¿Cómo?'; }
+  if (a === 'volver') { paso = 'entregado'; aviso = 'Entrega anotada.'; }
+  if (a === 'efectivo' || a === 'transferencia') { cobrado += saldos[i]; aviso = 'Cobraste ' + $(saldos[i]) + (a === 'efectivo' ? ' en efectivo.' : ' por transferencia.'); saldos[i] = 0; paso = 'cobrado'; }
+  if (a === 'sig') { i++; paso = 'pedido'; aviso = ''; }
+  if (a === 'otra') reiniciar();
+  pintar();
+  /* El teclado y el lector de pantalla no pierden el lugar al redibujar */
+  var f = pant.querySelector('[data-a="' + a + '"]') || pant.querySelector('h3');
+  if (f) f.focus({preventScroll:true});
+});
+reiniciar(); pintar();
+
+/* ---------- Preguntas ---------- */
+document.querySelectorAll('.ops').forEach(function(o, n){
+  o.innerHTML = o.dataset.ops.split('|').map(function(t){
+    return '<label><input type="' + o.dataset.tipo + '" name="q' + n + '" value="' + t + '"><span>' + t + '</span></label>';
+  }).join('');
+});
+/* No se guarda nada: las respuestas solo viajan en el mensaje de WhatsApp */
+var form = document.getElementById('form'), enviar = document.getElementById('enviar');
+function armar(){
+  var l = [];
+  form.querySelectorAll('fieldset[data-q]').forEach(function(f){
+    var r = [].map.call(f.querySelectorAll('input:checked'), function(x){ return x.value; });
+    if (r.length) l.push('*' + f.dataset.q + '*\n' + r.join(', '));
+  });
+  var t = document.getElementById('libre').value.trim();
+  if (t) l.push('*Cambiaría, sacaría o sumaría*\n' + t);
+  var m = '¡Hola Gabo! Vi la idea de la app para el reparto.' + (l.length ? '\n\n' + l.join('\n\n') : '');
+  enviar.href = 'https://wa.me/5491158462287?text=' + encodeURIComponent(m);
+}
+form.addEventListener('input', armar);
+form.addEventListener('submit', function(e){ e.preventDefault(); });
+armar();
+</script>
+</body>
+</html>
