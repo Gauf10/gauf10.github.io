@@ -1,0 +1,32 @@
+# Al publicar una charla desde el administrador, suma la charla a sitemap.xml y llms.txt.
+name: Charlas al día
+on:
+  push:
+    branches: [main]
+    paths: ['charlas/charlas.json', 'charlas/*/index.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: charlas-al-dia
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node .github/scripts/actualizar-charlas.mjs
+      - name: Guardar y publicar si algo cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name Gauf10
+          git config user.email Gauf10@users.noreply.github.com
+          git commit -am "Sitemap y llms.txt al día con las charlas"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

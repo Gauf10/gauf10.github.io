@@ -233,15 +233,23 @@
     "slug": "converge",
     "title": "Tenés una idea. Ahora contala.",
     "observation": "",
-    "question": "",
-    "idea": "",
-    "summary": "",
-    "tags": [],
-    "themes": [],
+    "question": "¿Cómo hago para que alguien que no conoce mi proyecto lo entienda y quiera saber más?",
+    "idea": "Contar es tirar información. Explicar es ayudar al otro a entender.",
+    "summary": "Una charla práctica para equipos y emprendedores que tienen que presentar lo que hacen. Vemos cómo pasar de las funciones al valor, una estructura simple de seis preguntas para armar el pitch y qué mostrar en una demo. Incluye práctica en vivo: contar tu proyecto en 60 segundos.",
+    "tags": [
+      "Pitch",
+      "Comunicación",
+      "Emprendimiento"
+    ],
+    "themes": [
+      "Pitch",
+      "Comunicación",
+      "Emprendimiento"
+    ],
     "duration": "45",
     "status": "activa",
     "activeStatus": "activa",
-    "editorialStatus": "draft",
+    "editorialStatus": "public",
     "resources": [
       {
         "type": "Presentación",
@@ -256,15 +264,23 @@
     "slug": "glaux",
     "title": "Todo conecta",
     "observation": "",
-    "question": "",
-    "idea": "",
-    "summary": "",
-    "tags": [],
-    "themes": [],
+    "question": "¿Qué hilos vas a explorar vos?",
+    "idea": "Las decisiones de hoy no te definen para siempre.",
+    "summary": "Una charla para jóvenes que están por elegir y para quienes están cambiando de rumbo. Desde mi recorrido por la música, el liderazgo de jóvenes, el diseño, 5SEIS y la improvisación, muestra cómo cosas que parecían sueltas se fueron conectando. No trae respuestas: invita a probar, avanzar y descubrir la pasión buscándola.",
+    "tags": [
+      "Trayectorias",
+      "Educación",
+      "Creatividad"
+    ],
+    "themes": [
+      "Trayectorias",
+      "Educación",
+      "Creatividad"
+    ],
     "duration": "45",
     "status": "activa",
     "activeStatus": "activa",
-    "editorialStatus": "draft",
+    "editorialStatus": "public",
     "resources": [
       {
         "type": "Presentación",
