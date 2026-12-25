@@ -22,6 +22,9 @@
 <script src="/theme.js"></script>
 <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 <link rel="shortcut icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="images/speaker_hero.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,7 +48,7 @@
   /* NAV */
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--accent); display: flex; justify-content: space-between; align-items: center; padding: 0 2.5rem; height: var(--nav-h); border-bottom: 1px solid rgba(26,26,26,0.1); }
   .nav-logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo-wrap img { height: 28px; display: block; }
+  .nav-logo-wrap img { height: 28px; width: auto; display: block; }
   .nav-tagline { font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; line-height: 1.2; opacity: 0.8; border-left: 1.5px solid rgba(26,26,26,0.25); padding-left: 12px; }
   @media (max-width: 1340px) { .nav-tagline { display: none; } }
   .nav-links { display: flex; gap: 1.75rem; align-items: center; }
@@ -282,7 +285,7 @@
 
   /* FOOTER */
   footer { background: var(--ink); color: rgba(245,242,236,0.4); padding: 2.5rem 3rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; font-size: 12px; }
-  .footer-logo img { height: 30px; filter: brightness(0) invert(1); opacity: 0.9; display: block; }
+  .footer-logo img { height: 30px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; display: block; }
   .footer-name { color: rgba(245,242,236,0.45); font-size: 12px; letter-spacing: 0.04em; }
   .footer-links { display: flex; gap: 1.5rem; }
   .footer-links a { color: rgba(245,242,236,0.4); text-decoration: none; transition: color 0.2s; font-size: 13px; }
@@ -494,6 +497,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Aufgang — Te acompaño a liderar con más claridad y humanidad">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gabriel Aufgang — Mentor, speaker y director creativo">
+<meta name="twitter:description" content="Acompaño a personas y equipos a liderar con más claridad y humanidad. Mentorías, charlas y experiencias sobre liderazgo humano, comunicación e improvisación.">
 <meta name="twitter:image" content="https://gaufgang.com/images/og-default.png">
 <script type="application/ld+json">
 {
@@ -561,7 +566,7 @@
 <!-- NAV -->
 <nav>
   <a href="#hero" class="nav-logo-wrap">
-    <img src="images/logo_negro.svg" alt="Gauf logo">
+    <img src="images/logo_negro.svg" width="1202" height="404" alt="Gauf logo">
     <span class="nav-tagline" data-i18n="nav.tagline">mentor y speaker con liderazgo humano</span>
   </a>
   <div class="nav-links">
@@ -606,7 +611,7 @@
   <div class="hero-content">
     <div class="hero-circle"></div>
     <div class="hero-photo reveal">
-      <img src="images/speaker_hero.png" alt="Gabo Aufgang">
+      <img src="images/speaker_hero.webp" width="662" height="964" fetchpriority="high" alt="Gabo Aufgang">
     </div>
     <div class="hero-left">
       <h1 class="hero-title reveal" data-i18n-html="hero.title">
@@ -663,9 +668,9 @@
 <!-- SOBRE MI -->
 <section id="quien">
   <div class="quien-photos reveal">
-    <div class="quien-photo-main"><img src="images/speaker0.jpg" alt="Gabo Aufgang mentor"></div>
-    <div class="quien-photo-sec"><img src="images/speaker3.jpg" alt="Gabo Aufgang charla"></div>
-    <div class="quien-photo-sec"><img src="images/speaker2.jpg" alt="Gabo Aufgang speaker"></div>
+    <div class="quien-photo-main"><img src="images/speaker0.webp" width="1200" height="1800" loading="lazy" decoding="async" alt="Gabo Aufgang mentor"></div>
+    <div class="quien-photo-sec"><img src="images/speaker3.webp" width="700" height="932" loading="lazy" decoding="async" alt="Gabo Aufgang charla"></div>
+    <div class="quien-photo-sec"><img src="images/speaker2.webp" width="1200" height="798" loading="lazy" decoding="async" alt="Gabo Aufgang speaker"></div>
   </div>
   <div>
     <div class="section-label reveal" data-i18n="quien.label">Sobre mí</div>
@@ -745,31 +750,31 @@
 <div id="equipo">
   <div class="equipo-track-wrap" id="equipo-wrap">
     <div class="equipo-track">
-      <div class="equipo-photo"><img src="images/equipo/eq1.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq2.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq3.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq4.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq5.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq6.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq7.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq8.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq9.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq3b.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq1b.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq2b.jpg" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq1.webp" width="420" height="316" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq2.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq3.webp" width="420" height="242" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq4.webp" width="420" height="236" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq5.webp" width="420" height="236" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq6.webp" width="420" height="238" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq7.webp" width="420" height="238" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq8.webp" width="420" height="314" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq9.webp" width="420" height="326" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq3b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq1b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq2b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
       <!-- Repetición para loop infinito -->
-      <div class="equipo-photo"><img src="images/equipo/eq1.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq2.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq3.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq4.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq5.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq6.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq7.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq8.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq9.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq3b.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq1b.jpg" alt="Equipo"></div>
-      <div class="equipo-photo"><img src="images/equipo/eq2b.jpg" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq1.webp" width="420" height="316" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq2.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq3.webp" width="420" height="242" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq4.webp" width="420" height="236" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq5.webp" width="420" height="236" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq6.webp" width="420" height="238" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq7.webp" width="420" height="238" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq8.webp" width="420" height="314" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq9.webp" width="420" height="326" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq3b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq1b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
+      <div class="equipo-photo"><img src="images/equipo/eq2b.webp" width="420" height="280" loading="lazy" decoding="async" alt="Equipo"></div>
     </div>
   </div>
 </div>
@@ -912,7 +917,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><img src="images/logo_negro.svg" alt="Gauf"></div>
+  <div class="footer-logo"><img src="images/logo_negro.svg" width="1202" height="404" alt="Gauf"></div>
   <p class="footer-name">Gabriel Aufgang · <span id="footer-year"></span></p>
   <div class="footer-links">
     <a href="https://www.linkedin.com/in/gaufgang/" target="_blank">LinkedIn</a>
@@ -964,6 +969,14 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+// FOTOS DEL EQUIPO: se piden todas juntas un poco antes de llegar, para que la cinta nunca muestre huecos
+const equipoFotos = new IntersectionObserver(entries => {
+  if (!entries.some(e => e.isIntersecting)) return;
+  document.querySelectorAll('#equipo img').forEach(img => { img.loading = 'eager'; });
+  equipoFotos.disconnect();
+}, { rootMargin: '900px 0px' });
+equipoFotos.observe(document.getElementById('equipo'));
+
 // BACK TO TOP
 const backTop = document.getElementById('back-top');
 const heroObs = new IntersectionObserver(entries => {
@@ -1013,5 +1026,7 @@ if (equipoWrap) {
 <script src="testimonios.js"></script>
 <!-- Analytics: eventos personalizados GA4 -->
 <script src="analytics.js"></script>
+<!-- WebMCP: consultas para asistentes de IA (experimental) -->
+<script src="webmcp.js" defer></script>
 </body>
 </html>
