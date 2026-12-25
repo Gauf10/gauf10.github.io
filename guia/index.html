@@ -270,7 +270,7 @@
   }
   .footer-logo img{height:30px;filter:brightness(0) invert(1);opacity:.9}
   .footer-name{color:rgba(245,242,236,.6);font-size:12px;letter-spacing:.04em}
-  .footer-links{display:flex;gap:1.5rem}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}
   .footer-links a{color:rgba(245,242,236,.58);text-decoration:none;transition:color .2s;font-size:13px}
   .footer-links a:hover{color:var(--accent)}
 
@@ -396,6 +396,7 @@
           </div>
 
           <button class="btn" type="submit" id="btn-enviar">Quiero recibir la guía</button>
+          <p style="font-size:13px;line-height:1.5;margin-top:.9rem;color:var(--muted)">Cómo cuido tus datos: <a href="/privacidad/">Privacidad</a></p>
 
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </form>
@@ -444,6 +445,7 @@
     <a href="https://www.linkedin.com/in/gaufgang/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://www.instagram.com/gaufgang/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://x.com/gaufgang" target="_blank" rel="noopener">X</a>
+    <a href="/privacidad/">Privacidad</a>
   </div>
 </footer>
 
